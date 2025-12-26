@@ -1,0 +1,134 @@
+:root{
+  --bg:#0f1724;
+  --card:#0b1220;
+  --accent1:#00c2ff;
+  --accent2:#7b61ff;
+  --muted:#94a3b8;
+  --ok:#10b981;
+  --danger:#ef4444;
+  --glass: rgba(255,255,255,0.03);
+  --card-radius:18px;
+  --gap:18px;
+  font-family: "Segoe UI", Tahoma, Arial, "Noto Naskh Arabic", sans-serif;
+}
+
+html,body{height:100%;margin:0;background:
+  radial-gradient(1200px 600px at 10% 10%, rgba(123,97,255,0.12), transparent 10%),
+  radial-gradient(1000px 500px at 90% 90%, rgba(0,194,255,0.06), transparent 10%),
+  var(--bg);
+  color:#e6eef8;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+.container{
+  max-width:1200px;
+  margin:28px auto;
+  padding:22px;
+  display:flex;
+  gap:var(--gap);
+}
+
+/* Left & Right columns */
+.panel{
+  flex:1;
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border-radius: var(--card-radius);
+  padding:20px;
+  box-shadow: 0 6px 24px rgba(2,6,23,0.6);
+  min-height:520px;
+  display:flex;
+  flex-direction:column;
+  gap:16px;
+  border: 1px solid rgba(255,255,255,0.03);
+}
+
+.header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+}
+.title{
+  display:flex;
+  gap:12px;
+  align-items:center;
+}
+.logo{
+  width:56px;height:56px;border-radius:12px;
+  background: linear-gradient(135deg,var(--accent2),var(--accent1));
+  display:flex;align-items:center;justify-content:center;
+  font-weight:700;font-size:18px;color:white;
+  box-shadow:0 6px 18px rgba(0,0,0,0.6);
+}
+h1{font-size:18px;margin:0}
+p.lead{margin:0;color:var(--muted);font-size:13px}
+
+/* status badge */
+.status{
+  display:flex;gap:10px;align-items:center;
+}
+.badge{
+  padding:8px 12px;border-radius:999px;background:var(--glass);
+  color:var(--muted);font-weight:600;font-size:13px;border:1px solid rgba(255,255,255,0.02);
+  display:inline-flex;gap:8px;align-items:center;
+}
+
+/* Big center card area */
+.main-card{
+  background: linear-gradient(180deg, rgba(255,255,255,0.012), rgba(255,255,255,0.006));
+  padding:18px;border-radius:14px;display:flex;gap:14px;align-items:center;
+  justify-content:space-between;
+  border:1px solid rgba(255,255,255,0.02);
+}
+.readout{
+  display:flex;flex-direction:column;gap:6px;
+}
+.readout .val{font-size:28px;font-weight:700}
+.readout .sub{color:var(--muted);font-size:13px}
+
+/* controls area */
+.controls{
+  display:flex;flex-direction:column;gap:12px;align-items:center;
+}
+
+.big-btn{
+  min-width:190px;padding:16px 22px;border-radius:12px;font-size:16px;font-weight:700;border:none;
+  cursor:pointer;box-shadow: 0 8px 24px rgba(2,6,23,0.6);transition:transform .12s ease, box-shadow .12s;
+  display:inline-flex;gap:10px;align-items:center;justify-content:center;
+  color:white;
+}
+.big-btn:active{transform:translateY(2px)}
+.btn-pump{background: linear-gradient(90deg,var(--accent2),var(--accent1));}
+.btn-light{background: linear-gradient(90deg,#ffc857,#ff6b6b);}
+
+.small-muted{color:var(--muted);font-size:13px}
+
+.metrics{
+  display:flex;gap:12px;flex-wrap:wrap;
+}
+
+.metric{
+  background: rgba(255,255,255,0.02);padding:12px;border-radius:10px;min-width:140px;
+  display:flex;flex-direction:column;gap:6px;border:1px solid rgba(255,255,255,0.02);
+}
+.metric .num{font-weight:800;font-size:18px}
+.metric .lbl{color:var(--muted);font-size:12px}
+
+/* pump / light specific visuals */
+.icon-lg{width:58px;height:58px;border-radius:12px;display:flex;align-items:center;justify-content:center}
+.pump-visual{background:linear-gradient(135deg,#12375b,#0b6b8f);box-shadow: inset 0 -6px 24px rgba(0,0,0,0.2)}
+.light-visual{background:linear-gradient(135deg,#53323a,#ff8a00);box-shadow: inset 0 -6px 24px rgba(0,0,0,0.2)}
+
+/* footer small controls */
+.footer-row{display:flex;gap:12px;align-items:center;justify-content:space-between;margin-top:auto}
+.toggle{
+  display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,0.02);padding:8px 12px;border-radius:999px;
+  font-size:13px;color:var(--muted);border:1px solid rgba(255,255,255,0.02);
+}
+
+/* responsive */
+@media (max-width:900px){
+  .container{flex-direction:column;padding:12px}
+  .panel{min-height:360px}
+}
